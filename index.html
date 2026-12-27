@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecDiary — Un diario con forma de cuento</title>
+  <meta name="description" content="RecDiary es un diario ilustrado con forma de cuento: abre la portada, pasa las páginas y escribe tus propias historias.">
+  <meta name="theme-color" content="#6b2f3a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Escenario de fondo: cielo, astros, colinas y luciérnagas -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__sky"></div>
+    <div class="scene__orb"></div>
+    <div class="scene__stars" id="stars"></div>
+    <div class="scene__cloud scene__cloud--1"></div>
+    <div class="scene__cloud scene__cloud--2"></div>
+    <div class="scene__cloud scene__cloud--3"></div>
+    <div class="scene__fireflies" id="fireflies"></div>
+    <div class="scene__hills">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path class="hill hill--far" d="M0 220 C 180 140, 320 190, 480 170 S 760 90, 960 150 S 1220 130, 1440 190 L 1440 320 L 0 320 Z"/>
+        <path class="hill hill--mid" d="M0 250 C 160 200, 300 240, 470 220 S 720 170, 930 215 S 1200 195, 1440 235 L 1440 320 L 0 320 Z"/>
+        <path class="hill hill--near" d="M0 285 C 220 245, 380 280, 610 262 S 980 235, 1190 270 S 1340 262, 1440 280 L 1440 320 L 0 320 Z"/>
+      </svg>
+    </div>
+    <div class="scene__vignette"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="RecDiary, volver al inicio">
+      <svg class="brand__icon" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 9c-4-2.6-9-3-14-2v22c5-1 10-.6 14 2 4-2.6 9-3 14-2V7c-5-1-10-.6-14 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 9v22" stroke="currentColor" stroke-width="2"/>
+        <path d="m20 14 1.4 2.9 3.1.4-2.3 2.2.6 3.1L20 21l-2.8 1.6.6-3.1-2.3-2.2 3.1-.4L20 14Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">RecDiary</span>
+        <span class="brand__tag">Un diario con forma de cuento</span>
+      </span>
+    </a>
+
+    <nav class="topbar__actions" aria-label="Acciones del diario">
+      <button class="pill-btn" id="btn-toc" type="button" aria-expanded="false" aria-controls="toc-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Índice</span>
+      </button>
+      <button class="pill-btn pill-btn--accent" id="btn-write" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2.5-.5 4.2-1.2 5.6-2.4L19 8.2 15.8 5 6.4 14.4C5.2 15.8 4.5 17.5 4 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m14 6.8 3.2 3.2" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Escribir</span>
+      </button>
+      <button class="icon-btn" id="btn-theme" type="button" aria-label="Cambiar a modo noche" title="Modo día / noche">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="Silenciar sonido" title="Sonido de páginas">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Escenario principal con el libro -->
+  <main class="stage">
+    <section class="book-wrap" aria-label="Diario RecDiary">
+      <div class="book" id="book" data-state="closed">
+        <div class="book__shadow" aria-hidden="true"></div>
+
+        <div class="book__pages" id="book-pages">
+          <article class="page page--left" id="page-left" tabindex="-1" aria-live="polite"></article>
+          <div class="book__spine" aria-hidden="true"></div>
+          <article class="page page--right" id="page-right" tabindex="-1" aria-live="polite"></article>
+          <div class="book__ribbon" aria-hidden="true">
+            <span class="book__ribbon-star">✦</span>
+            <span id="page-counter">1 / 5</span>
+          </div>
+        </div>
+
+        <div class="book__cover" id="cover" role="button" tabindex="0" aria-label="Abrir el diario RecDiary">
+          <div class="cover__face cover__front">
+            <div class="cover__frame" aria-hidden="true"></div>
+            <div class="cover__corner cover__corner--tl" aria-hidden="true"></div>
+            <div class="cover__corner cover__corner--tr" aria-hidden="true"></div>
+            <div class="cover__corner cover__corner--bl" aria-hidden="true"></div>
+            <div class="cover__corner cover__corner--br" aria-hidden="true"></div>
+            <div class="cover__content">
+              <p class="cover__eyebrow">Edición personal · MMXXVI</p>
+              <h1 class="cover__title">Rec<span>Diary</span></h1>
+              <p class="cover__subtitle">Un diario con forma de cuento</p>
+              <div class="cover__emblem" aria-hidden="true">
+                <svg viewBox="0 0 140 110">
+                  <circle cx="70" cy="55" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>
+                  <path d="M28 50c14-7 28-8 42-3 14-5 28-4 42 3v34c-14-6-28-7-42-2-14-5-28-4-42 2V50Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M70 47v36" stroke="currentColor" stroke-width="2"/>
+                  <path d="m70 12 3.6 7.6 8.2 1.1-6 5.8 1.5 8.2L70 30.8l-7.3 3.9 1.5-8.2-6-5.8 8.2-1.1L70 12Z" fill="currentColor"/>
+                  <path d="M40 62c6-2 12-2 18 0M40 70c6-2 12-2 18 0M82 62c6-2 12-2 18 0M82 70c6-2 12-2 18 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+                </svg>
+              </div>
+              <button class="cover__open" id="btn-open" type="button">
+                <span>Abrir el diario</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="cover__hint">o pulsa sobre la portada</p>
+            </div>
+            <div class="cover__ribbon" aria-hidden="true"></div>
+          </div>
+          <div class="cover__face cover__back" aria-hidden="true">
+            <div class="cover__endpaper">
+              <span class="cover__exlibris">Ex libris</span>
+              <p>Este diario pertenece a quien se atreva a recordar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-nav" id="book-nav" hidden>
+        <button class="nav-btn" id="btn-prev" type="button" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="book-nav__dots" id="dots" role="group" aria-label="Capítulos del diario"></div>
+        <button class="nav-btn" id="btn-next" type="button" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Hecho con tinta, magia y un poco de código</span>
+    <span class="footer__dot">✦</span>
+    <span>RecDiary</span>
+  </footer>
+
+  <!-- Índice lateral -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="toc" id="toc-panel" aria-hidden="true" aria-label="Índice del diario">
+    <header class="toc__header">
+      <div>
+        <p class="toc__eyebrow">Tabla de contenidos</p>
+        <h2 class="toc__title">Índice</h2>
+      </div>
+      <button class="icon-btn icon-btn--ink" id="btn-toc-close" type="button" aria-label="Cerrar índice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <ol class="toc__list" id="toc-list"></ol>
+    <footer class="toc__footer">
+      <button class="pill-btn pill-btn--accent pill-btn--wide" id="btn-write-toc" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Escribir una página nueva</span>
+      </button>
+      <p class="toc__note">Tus páginas se guardan en este navegador.</p>
+    </footer>
+  </aside>
+
+  <!-- Diálogo para escribir una página -->
+  <dialog class="writer" id="writer" aria-labelledby="writer-title">
+    <form class="writer__form" id="writer-form" method="dialog" novalidate>
+      <header class="writer__header">
+        <div>
+          <p class="writer__eyebrow">Una página en blanco</p>
+          <h2 class="writer__title" id="writer-title">Escribe tu propio capítulo</h2>
+        </div>
+        <button class="icon-btn icon-btn--ink" id="btn-writer-close" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="writer__body">
+        <label class="field field--full">
+          <span class="field__label">Título</span>
+          <input class="field__input" name="title" type="text" maxlength="70" required placeholder="La noche que…" autocomplete="off">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Fecha</span>
+            <input class="field__input" name="date" type="date" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Lugar</span>
+            <input class="field__input" name="place" type="text" maxlength="48" placeholder="Un rincón de tu historia" autocomplete="off">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Ánimo</span>
+            <select class="field__input" name="mood">
+              <option value="asombro">Asombro ✦</option>
+              <option value="alegria">Alegría ❀</option>
+              <option value="nostalgia">Nostalgia ☾</option>
+              <option value="calma">Calma ❋</option>
+              <option value="misterio">Misterio ✧</option>
+              <option value="valentia">Valentía ⚔</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Cielo</span>
+            <select class="field__input" name="weather">
+              <option value="sol">Sol entre las hojas ☀</option>
+              <option value="nubes">Nubes viajeras ☁</option>
+              <option value="viento">Viento del este ≋</option>
+              <option value="lluvia">Lluvia de luz ☂</option>
+              <option value="niebla">Niebla espesa ≋</option>
+              <option value="noche">Noche estrellada ✦</option>
+            </select>
+          </label>
+        </div>
+        <label class="field field--full">
+          <span class="field__label">Tu historia</span>
+          <textarea class="field__input field__textarea" name="body" rows="6" required minlength="18" placeholder="Había una vez… (separa los párrafos con un salto de línea)"></textarea>
+        </label>
+        <p class="writer__error" id="writer-error" role="alert" hidden></p>
+      </div>
+
+      <footer class="writer__actions">
+        <button class="pill-btn pill-btn--ghost" id="btn-writer-cancel" type="button">Guardar para otro día</button>
+        <button class="pill-btn pill-btn--accent" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Añadir al diario</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/entries.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

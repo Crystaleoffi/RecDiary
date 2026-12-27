@@ -1,0 +1,200 @@
+/* ==========================================================================
+   RecDiary · art.css
+   Pequeñas animaciones para las ilustraciones SVG de cada capítulo.
+   ========================================================================== */
+
+.art-twinkle {
+  animation: art-twinkle 2.8s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.art-twinkle--slow {
+  animation-duration: 4.6s;
+}
+
+.art-pulse {
+  animation: art-pulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.art-float {
+  animation: art-float 5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+
+.art-float--slow {
+  animation-duration: 7s;
+}
+
+.art-drift {
+  animation: art-drift 7s ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+
+.art-dash {
+  stroke-dasharray: 10 12;
+  animation: art-dash 5s linear infinite;
+}
+
+.art-boat {
+  animation: art-boat 5.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+
+.art-cloud {
+  animation: art-cloud 24s ease-in-out infinite alternate;
+}
+
+.art-shoot {
+  animation: art-shoot 4.6s ease-in infinite;
+  transform-box: fill-box;
+}
+
+.art-shoot--2 {
+  animation-duration: 5.8s;
+  animation-delay: 2.1s;
+}
+
+.art-rain {
+  animation: art-rain 1.4s linear infinite;
+}
+
+.art-sway {
+  animation: art-sway 4.8s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.art-flicker {
+  animation: art-flicker 2.2s ease-in-out infinite alternate;
+}
+
+.art-lamp {
+  animation: art-sway 6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+@keyframes art-twinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes art-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes art-float {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes art-drift {
+  from {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  to {
+    transform: translate(9px, -7px) rotate(22deg);
+  }
+}
+
+@keyframes art-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes art-boat {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes art-cloud {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes art-shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  7% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-54px, 23px);
+  }
+  38% {
+    opacity: 0;
+    transform: translate(-66px, 28px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes art-rain {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes art-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes art-flicker {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
